@@ -3,83 +3,56 @@ import { StyleSheet, Dimensions } from 'react-native';
 const { width, height } = Dimensions.get('window');
 
 export const Colors = {
-  primary: '#6C63FF', // violet
-  secondary: '#00BFA6', // teal
-  accent: '#FF6584', // coral pink
-  background: '#F9FAFB', // off-white
-  surface: '#FFFFFF',
+  primary: '#3498db',
+  secondary: '#2ecc71',
+  accent: '#e74c3c',
+  background: '#f8f9fa',
+  surface: '#ffffff',
   text: {
-    primary: '#1F2937',
-    secondary: '#6B7280',
-    light: '#FFFFFF',
+    primary: '#2c3e50',
+    secondary: '#7f8c8d',
+    light: '#ecf0f1',
   },
-  border: '#E5E7EB',
+  border: '#dee2e6',
 };
 
-export const Fonts = {
-  xs: 12,
-  sm: 14,
-  md: 16,
-  lg: 20,
-  xl: 26,
-};
+export const Fonts = { small: 12, medium: 16, large: 20, xlarge: 24 };
 
-export const Spacing = {
-  xs: 4,
-  sm: 8,
-  md: 16,
-  lg: 24,
-  xl: 32,
-};
+export const Spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 };
 
 export const GlobalStyles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: Colors.background,
-  },
-  centered: {
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
+  container: { flex: 1, backgroundColor: Colors.background },
+  centered: { justifyContent: 'center', alignItems: 'center' },
   card: {
     backgroundColor: Colors.surface,
-    borderRadius: 14,
-    padding: Spacing.lg,
+    borderRadius: 12,
+    padding: Spacing.md,
     marginVertical: Spacing.sm,
     marginHorizontal: Spacing.md,
+    elevation: 2,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 3 },
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
-    shadowRadius: 6,
-    elevation: 3,
+    shadowRadius: 4,
   },
   button: {
     backgroundColor: Colors.primary,
     paddingVertical: Spacing.md,
-    borderRadius: 10,
+    paddingHorizontal: Spacing.lg,
+    borderRadius: 8,
     alignItems: 'center',
   },
-  buttonText: {
-    color: Colors.text.light,
-    fontSize: Fonts.md,
-    fontWeight: '600',
-    letterSpacing: 0.5,
-  },
+  buttonText: { color: Colors.text.light, fontSize: Fonts.medium, fontWeight: 'bold' },
   input: {
     borderWidth: 1,
     borderColor: Colors.border,
-    borderRadius: 10,
+    borderRadius: 8,
     paddingVertical: Spacing.md,
     paddingHorizontal: Spacing.md,
-    fontSize: Fonts.md,
+    fontSize: Fonts.medium,
     backgroundColor: Colors.surface,
   },
-  inputFocused: {
-    borderColor: Colors.primary,
-  },
-  errorText: {
-    color: Colors.accent,
-    fontSize: Fonts.sm,
-    marginTop: Spacing.xs,
-  },
+  inputFocused: { borderColor: Colors.primary, borderWidth: 2 },
+  inputError: { borderColor: Colors.accent },
+  errorText: { color: Colors.accent, fontSize: Fonts.small, marginTop: Spacing.xs, marginLeft: Spacing.sm },
 });
